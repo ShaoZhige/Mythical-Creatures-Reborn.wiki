@@ -117,17 +117,17 @@ Grants permanent buff while in inventory or Curios slot. Multiple marks render o
 
 ### Tamable Ponies
 
-| Pony | Attack | Flying | HP |
-|---|---|---|---|
-| Twilight Sparkle | Twilight Star | ❌ | 40 |
-| Rainbow Dash | Rainbow Cloud | ✔ | 40 |
-| Applejack | Apple | ❌ | 40 |
-| Pinkie Pie | Balloons | ❌ | 40 |
-| Fluttershy | Butterflies | ✔ | 40 |
-| Rarity | Cupcake | ❌ | 40 |
-| Holy Light Radiance | **Random from the 6 above** | ❌ | 40 |
+| Pony | Attack | Flying | HP | Tame With |
+|---|---|---|---|---|
+| Twilight Sparkle | Twilight Star | ❌ | 40 | Twilight Cutie Mark |
+| Rainbow Dash | Rainbow Cloud | ✔ | 40 | Rainbow Dash Cutie Mark |
+| Applejack | Apple | ❌ | 40 | Applejack Cutie Mark |
+| Pinkie Pie | Balloons | ❌ | 40 | Pinkie Pie Cutie Mark |
+| Fluttershy | Butterflies | ✔ | 40 | Fluttershy Cutie Mark |
+| Rarity | Cupcake | ❌ | 40 | Rarity Cutie Mark |
+| Holy Light Radiance | **Random from the 6 above** | ❌ | 40 | Holy Light Cutie Mark |
 
-> Tame with apples. Right-click to sit/follow. Immune to owner damage. Rename with anvil.
+> All ponies tame with their respective cutie mark.
 
 ### Hostile Mobs
 
