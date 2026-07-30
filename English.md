@@ -16,7 +16,7 @@
 | Weapon | RMB | Sneak+RMB | Cooldown |
 |---|---|---|---|
 | **Twilight Sword** | Summons Twilight Magic (tracking, 8 dmg, 30s) | Reduce target HP by 1/6 (lethal) | 2s |
-| **Rainbow Dash Sword** | Throws Rainbow Cloud (3.0 blast) | Continuous rainbow beam (4 dmg) | — |
+| **Rainbow Dash Sword** | Throws Rainbow Cloud (3.0 blast) | Continuous rainbow beam (8 dmg every 4 ticks) | — |
 | **Bowser Sword** | Launches Meteor Fireball (13 dmg, TNT blast) | — | 3s |
 | **Alicorn Sword** | 3D model | — | — |
 | **Twilicane** | 3D model | — | — |
@@ -108,6 +108,7 @@ Grants permanent buff while in inventory or Curios slot. Multiple marks render o
 | Rarity | Repair | "This is... THE! WORST! POSSIBLE! THING!" |
 | Rainbow Dash | Speed II | "Needs to be about 20% cooler" |
 | Twilight | Water Breathing I + Night Vision I | "Friendship is magic!" |
+| Holy Light Radiance | Glowing I | — |
 
 > With Curios: dedicated slot (count adjustable in config).
 
@@ -119,7 +120,7 @@ Grants permanent buff while in inventory or Curios slot. Multiple marks render o
 
 | Pony | Attack | Flying | HP | Tame With |
 |---|---|---|---|---|
-| Twilight Sparkle | Twilight Star | ❌ | 40 | Twilight Cutie Mark |
+| Twilight Sparkle | Twilight Star | ✔ | 40 | Twilight Cutie Mark |
 | Rainbow Dash | Rainbow Cloud | ✔ | 40 | Rainbow Dash Cutie Mark |
 | Applejack | Apple | ❌ | 40 | Applejack Cutie Mark |
 | Pinkie Pie | Balloons | ❌ | 40 | Pinkie Pie Cutie Mark |
@@ -129,17 +130,51 @@ Grants permanent buff while in inventory or Curios slot. Multiple marks render o
 
 > All ponies tame with their respective cutie mark.
 
+### Bosses (with Boss Health Bar)
+
+These entities show a dedicated boss health bar that is removed on death:
+
+| Name | Flying | Notes |
+|---|---|---|
+| Ursa Major | ❌ | Huge (8×10), high HP & damage |
+| Kingbowser 9000 | ❌ | Humanoid boss |
+| Chief Thunderhooves | ❌ | **Boss**; Buffalo is its normal subordinate |
+| Phoenix | ✔ | Flying |
+| Windigo | ✔ | Flying, frost-themed |
+| Manticore | ✔ | Flying |
+| Spikezilla | ✔ | Flying, giant dinosaur |
+| Garble | ✔ | Large dragon |
+| Hydra | ❌ | — |
+| Cragadile | ❌ | — |
+| Iron Will | ❌ | — |
+| Arctic Scorpion | ❌ | — |
+| Prince Rutherford | ❌ | — |
+
 ### Hostile Mobs
 
-| Name | Size | Notes |
-|---|---|---|
-| Ursa Major | Huge (8×10) | High HP & damage |
-| Bear | Large (5×5) | — |
-| Phoenix | 8 blocks wide, flying | — |
-| Cockatrice | Medium (3×0.9) | — |
-| Garble | Large dragon (5×3.6) | — |
-| Kingbowser 9000 | Humanoid boss | — |
-| Parasprite | Small, flying | — |
+| Name | Size / Notes |
+|---|---|
+| Bear | Large (5×5) |
+| Cockatrice | Medium (3×0.9), cannot fly |
+| Parasprite | Small, cannot fly |
+| Black Widow Spider | — |
+| Leviathan | Aquatic |
+| Centipede | — |
+| Baby / Adult Moose | — |
+| Buffalo | Normal subordinate of Chief Thunderhooves |
+| Rainbow Centipede | — |
+| Timber Wolf | — |
+| Crabzilla | — |
+| Rhinoceros | — |
+| Skull of Doom | — |
+| Robot Sombra | — |
+
+### Neutral Mobs
+
+| Name | Notes |
+|---|---|
+| Tough Guy | — |
+| Mavis | — |
 
 ### Summons
 
@@ -221,15 +256,19 @@ Every entity uses its **registry name** (the mod's internal English ID).
 |---|---|---|
 | Ursa Major | `mythicalcreatures:ursa_major` | `max_health`, `attack_damage`, `move_speed` |
 | Bear | `mythicalcreatures:bear` | same |
-| Phoenix | `mythicalcreatures:phoenix` | same |
+| Phoenix | `mythicalcreatures:phoenix` | + `fly_speed` |
 | Cockatrice | `mythicalcreatures:cockatrice` | same |
-| Garble | `mythicalcreatures:garble` | same |
+| Garble | `mythicalcreatures:garble` | + `fly_speed` |
 | Kingbowser 9000 | `mythicalcreatures:kingbowser_9000` | same |
 | Parasprite | `mythicalcreatures:parasprite` | same |
+| Windigo | `mythicalcreatures:windigo` | + `fly_speed` |
+| Manticore | `mythicalcreatures:manticore` | + `fly_speed` |
+| Spikezilla | `mythicalcreatures:spikezilla` | + `fly_speed` |
+| Twilight Magic | `mythicalcreatures:twilight_magic` | + `fly_speed` |
 | Twilight Sparkle | `mythicalcreatures:twilight_sparkle` | + `fly_speed` |
 | Rainbow Dash | `mythicalcreatures:rainbow_dash` | + `fly_speed` |
-| Applejack | `mythicalcreatures:applejack` | + `fly_speed` |
-| Pinkie Pie | `mythicalcreatures:pinkie_pie` | + `fly_speed` |
+| Applejack | `mythicalcreatures:applejack` | `max_health`, `move_speed`, `attack_damage` |
+| Pinkie Pie | `mythicalcreatures:pinkie_pie` | `max_health`, `move_speed`, `attack_damage` |
 | Fluttershy | `mythicalcreatures:fluttershy` | + `fly_speed` |
 | Rarity | `mythicalcreatures:rarity` | `max_health`, `move_speed`, `attack_damage` |
 | Holy Light Radiance | `mythicalcreatures:holy_light_radiance` | same as Rarity |
@@ -248,9 +287,68 @@ Make Fluttershy fly faster:
 ["mythicalcreatures:fluttershy", "fly_speed", 0.5],
 ```
 
+#### 🐴 Ride Tuning
+
+Tamed ponies you can ride (empty-hand RMB) can also have their ride feel tuned. Two categories:
+
+**Ground mounts** (Applejack / Holy Light Radiance / Pinkie Pie / Rarity):
+
+| Attribute | Meaning | Default |
+|---|---|---|
+| `ridden_speed_factor` | Ride movement speed multiplier (based on the pony's own speed) | 1.15 |
+| `jump_height` | Full-charge jump initial velocity (higher = bigger jump) | 0.63 |
+
+**Flying mounts** (Twilight Sparkle / Rainbow Dash / Fluttershy):
+
+| Attribute | Meaning | Default |
+|---|---|---|
+| `ridden_speed_factor` | Ride steering sensitivity / speed multiplier | 1.0 (Twilight/Rainbow), 0.6 (Fluttershy) |
+| `vertical_up` | Climb speed on jump | 0.3 (T/R), 0.18 (Fluttershy) |
+| `vertical_down` | Dive speed | -0.4 (T/R), -0.25 (Fluttershy) |
+| `vertical_hover` | Drift-down speed when released | -0.04 (T/R), -0.03 (Fluttershy) |
+| `horizontal_factor` | Horizontal thrust | 1.0 (T/R), 0.6 (Fluttershy) |
+| `inertia_decay` | Inertia decay (lower = floatier) | 0.9 (T/R), 0.92 (Fluttershy) |
+
+> Ground mount IDs: `mythicalcreatures:applejack` / `holy_light_radiance` / `pinkie_pie` / `rarity`
+> Flying mount IDs: `mythicalcreatures:twilight_sparkle` / `rainbow_dash` / `fluttershy`
+
+**Example** — make Rarity ride faster and jump higher:
+
+```toml
+["mythicalcreatures:rarity", "ridden_speed_factor", 1.5],
+["mythicalcreatures:rarity", "jump_height", 0.9],
+```
+
+Make Fluttershy's flight steadier:
+
+```toml
+["mythicalcreatures:fluttershy", "horizontal_factor", 0.8],
+["mythicalcreatures:fluttershy", "inertia_decay", 0.95],
+```
+
+#### 🦋 Autonomous Flight (Twilight / Rainbow)
+
+When NOT ridden, Twilight Sparkle and Rainbow Dash will **take off on their own** (Fluttershy and the ground ponies won't). This self-flight rhythm is also tunable:
+
+| Attribute | Meaning | Twilight default | Rainbow default |
+|---|---|---|---|
+| `flight_chance` | Take-off probability per check (smaller = flies more often) | 200 | 200 |
+| `fly_cooldown_min` | Min gap between flights (ticks) | 200 | 100 |
+| `fly_cooldown_max` | Max gap between flights (ticks) | 400 | 300 |
+| `fly_duration_min` | Min single-flight duration (ticks) | 100 | 150 |
+| `fly_duration_max` | Max single-flight duration (ticks) | 150 | 250 |
+
+**Example** — keep Twilight almost always in the air:
+
+```toml
+["mythicalcreatures:twilight_sparkle", "flight_chance", 20],
+["mythicalcreatures:twilight_sparkle", "fly_cooldown_min", 40],
+["mythicalcreatures:twilight_sparkle", "fly_cooldown_max", 80],
+```
+
 #### ⚔️ Equipment Attributes
 
-Format: `equipment:registry_name`
+Use the item's registry name directly (no prefix).
 
 | Attribute | Meaning |
 |---|---|
@@ -264,26 +362,26 @@ Format: `equipment:registry_name`
 Make Twilight Sword deal 100 damage:
 
 ```toml
-["equipment:mythicalcreatures:twilight_sword", "attack_damage", 100.0],
+["mythicalcreatures:twilight_sword", "attack_damage", 100.0],
 ```
 
 Make Rainbow Dash chestplate tankier:
 
 ```toml
-["equipment:mythicalcreatures:rainbow_dash_chestplate", "armor", 10.0],
+["mythicalcreatures:rainbow_dash_chestplate", "armor", 10.0],
 ```
 
 > Equipment registry names match their English item ID. Helmet = `xxx_helmet`, Chestplate = `xxx_chestplate`, Leggings = `xxx_leggings`, Boots = `xxx_boots`.
 
 #### 🔧 Durability
 
-Format: `durability:registry_name`
+Use the item's registry name directly (no prefix).
 
 ```toml
-["durability:mythicalcreatures:twilight_sword", "max_damage", 9999],
+["mythicalcreatures:twilight_sword", "max_damage", 9999],
 ```
 
-> `max_damage` = max durability. 9999 = 9999 uses. `-1` = **unbreakable**.
+> `max_damage` = max durability; only positive values apply (e.g. 9999 = 9999 uses). A value ≤ 0 (incl. `-1`) means **no override** — the item keeps its default durability. Unbreakable is not supported via this config.
 
 #### 🌐 Global Parameters
 
@@ -326,7 +424,7 @@ overrides = [
     ["mythicalcreatures:bear", "max_health", 120.0],
 
     # ===== Equipment =====
-    ["equipment:mythicalcreatures:twilight_sword", "attack_damage", 15.0],
+    ["mythicalcreatures:twilight_sword", "attack_damage", 15.0],
 
     # ===== Global (all 9 can go here) =====
     ["global_params", "cutie_mark_slots", 2],
