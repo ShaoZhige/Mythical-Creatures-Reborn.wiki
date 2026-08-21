@@ -245,7 +245,7 @@ Each line inside `[ ]` has three things separated by commas:
 
 ### Step 3: What You Can Change
 
-#### 🐴 Entity Attributes
+####  Entity Attributes
 
 Every entity uses its **registry name** (the mod's internal English ID).
 
