@@ -15,9 +15,9 @@
 
 | Weapon | RMB | Sneak+RMB | Cooldown |
 |---|---|---|---|
-| **Twilight Sword** | Summons Twilight Magic (tracking, 8 dmg, 30s) | Reduce target HP by 1/6 (lethal) | 2s |
-| **Rainbow Dash Sword** | Throws Rainbow Cloud (3.0 blast) | Continuous rainbow beam (8 dmg every 4 ticks) | — |
-| **Bowser Sword** | Launches Meteor Fireball (13 dmg, TNT blast) | — | 3s |
+| **Twilight Sword** | Summons Twilight Magic | Reduce target HP by 1/6 | 2s |
+| **Rainbow Dash Sword** | Throws Rainbow Cloud | Continuous rainbow beam | — |
+| **Bowser Sword** | Launches Meteor Fireball | — | 3s |
 | **Alicorn Sword** | 3D model | — | — |
 | **Twilicane** | 3D model | — | — |
 | **Ursa Claws** | 3D model | — | — |
@@ -26,13 +26,13 @@
 
 ### Basic Weapons
 
-| Weapon | DMG | Speed | Durability | Note |
-|---|---|---|---|---|
-| Apple Sword | 4 | 1.6 | 100 | Stone tier |
-| Crystal Sword | 6 | 1.6 | 3200 | Crystal tier |
-| Applejack Sword | 6 | 1.6 | 2800 | Diamond tier |
-| Dagger | 4 | 3.0 | 80 | Very fast |
-| Dirt Sword | 4 | 1.6 | 39 | Dirt cheap |
+| Weapon | DMG | Speed | Durability |
+|---|---|---|---|
+| Apple Sword | 4 | 1.6 | 100 |
+| Crystal Sword | 6 | 1.6 | 3200 |
+| Applejack Sword | 6 | 1.6 | 2800 |
+| Dagger | 4 | 3.0 | 80 |
+| Dirt Sword | 4 | 1.6 | 39 |
 
 ---
 
@@ -84,15 +84,17 @@
 
 ## Armor
 
-| Set | Material | Defense | Durability | Full Set Bonus |
+| Set | Material | Defense (total) | Durability (helmet) | Full Set Bonus |
 |---|---|---|---|---|
-| Bowser | Scorching Bone | High | 3000 | +15 Max HP + Fire Resistance |
-| Twilight | Twilight Star | High | 2000 | +20 Max HP |
-| Dark Crystal | Dark Crystal | High | 3200 | Absorption + Night Vision |
-| Apple | Apple | Low | 110–160 | Saturation + Slow Falling |
-| Bear Fur | Bear Fur | Mid | 200 | +4 Attack Damage |
-| Rainbow Dash | Dash Gem | High | 800 | **Creative Flight + Fall Immune** |
-| Applejack | Hardened Apple | High | 2800 | Absorption I |
+| Bowser | Scorching Bone | 20 | 2275 | +15 Max HP + Fire Resistance |
+| Twilight | Twilight Cutie Mark | 24 | 1775 | +25 Max HP |
+| Dark Crystal | Dark Crystal | 20 | 6245 | Night Vision + Attack Damage +3 |
+| Apple | Apple | 11 | 110 | Saturation |
+| Bear Fur | Bear Fur | 13 | 110 | Strength I |
+| Rainbow Dash | Rainbow Dash Cutie Mark | 16 | 363 | Creative Flight + Fall Immune |
+| Applejack | Hardened Apple | 24 | 2250 | Strength II + Regeneration II |
+| Fluttershy | Fluttershy Cutie Mark | 18 | 330 | Regeneration I + Absorption I |
+| Pinkie Pie | Pinkie Pie Cutie Mark | 17 | 300 | Speed III + Haste II |
 
 ---
 
@@ -118,15 +120,15 @@ Grants permanent buff while in inventory or Curios slot. Multiple marks render o
 
 ### Tamable Ponies
 
-| Pony | Attack | Flying | HP | Tame With |
-|---|---|---|---|---|
-| Twilight Sparkle | Twilight Star | ✔ | 40 | Twilight Cutie Mark |
-| Rainbow Dash | Rainbow Cloud | ✔ | 40 | Rainbow Dash Cutie Mark |
-| Applejack | Apple | ❌ | 40 | Applejack Cutie Mark |
-| Pinkie Pie | Balloons | ❌ | 40 | Pinkie Pie Cutie Mark |
-| Fluttershy | Butterflies | ✔ | 40 | Fluttershy Cutie Mark |
-| Rarity | Cupcake | ❌ | 40 | Rarity Cutie Mark |
-| Holy Light Radiance | **Random from the 6 above** | ❌ | 40 | Holy Light Cutie Mark |
+| Pony | Attack | Flying | Tame With |
+|---|---|---|---|
+| Twilight Sparkle | Twilight Star | ✔ | Twilight Cutie Mark |
+| Rainbow Dash | Rainbow Cloud | ✔ | Rainbow Dash Cutie Mark |
+| Applejack | Apple | ❌ | Applejack Cutie Mark |
+| Pinkie Pie | Balloons | ❌ | Pinkie Pie Cutie Mark |
+| Fluttershy | Butterflies | ✔ | Fluttershy Cutie Mark |
+| Rarity | Cupcake | ❌ | Rarity Cutie Mark |
+| Holy Light Radiance | **Random from the 6 above** | ❌ | Holy Light Cutie Mark |
 
 > All ponies tame with their respective cutie mark.
 
@@ -134,47 +136,47 @@ Grants permanent buff while in inventory or Curios slot. Multiple marks render o
 
 These entities show a dedicated boss health bar that is removed on death:
 
-| Name | Flying | Notes |
-|---|---|---|
-| Ursa Major | ❌ | Huge (8×10), high HP & damage |
-| Kingbowser 9000 | ❌ | Humanoid boss |
-| Chief Thunderhooves | ❌ | **Boss**; Buffalo is its normal subordinate |
-| Phoenix | ✔ | Flying |
-| Windigo | ✔ | Flying, frost-themed |
-| Manticore | ✔ | Flying |
-| Spikezilla | ✔ | Flying, giant dinosaur |
-| Garble | ✔ | Large dragon |
-| Hydra | ❌ | — |
-| Cragadile | ❌ | — |
-| Iron Will | ❌ | — |
-| Arctic Scorpion | ❌ | — |
-| Prince Rutherford | ❌ | — |
+| Name | Flying |
+|---|---|
+| Ursa Major | ❌ |
+| King Bowser 9000 | ❌ |
+| Chief Thunderhooves | ❌ |
+| Phoenix | ✔ |
+| Windigo | ❌ |
+| Manticore | ✔ |
+| Spikezilla | ✔ |
+| Garble | ✔ |
+| Hydra | ❌ |
+| Cragadile | ❌ |
+| Iron Will | ❌ |
+| Arctic Scorpion | ❌ |
+| Prince Rutherford | ❌ |
 
 ### Hostile Mobs
 
-| Name | Size / Notes |
-|---|---|
-| Bear | Large (5×5) |
-| Cockatrice | Medium (3×0.9), cannot fly |
-| Parasprite | Small, cannot fly |
-| Black Widow Spider | — |
-| Leviathan | Aquatic |
-| Centipede | — |
-| Baby / Adult Moose | — |
-| Buffalo | Normal subordinate of Chief Thunderhooves |
-| Rainbow Centipede | — |
-| Timber Wolf | — |
-| Crabzilla | — |
-| Rhinoceros | — |
-| Skull of Doom | — |
-| Robot Sombra | — |
+| Name |
+|---|
+| Bear |
+| Cockatrice |
+| Parasprite |
+| Black Widow Spider |
+| Leviathan |
+| Centipede |
+| Baby / Adult Moose |
+| Buffalo |
+| Rainbow Centipede |
+| Timber Wolf |
+| Crabzilla |
+| Rhinoceros |
+| Skull Of Doom |
+| Robot Sombra |
 
 ### Neutral Mobs
 
-| Name | Notes |
-|---|---|
-| Tough Guy | — |
-| Mavis | — |
+| Name |
+|---|
+| Tough Guy |
+| Mavis |
 
 ### Summons
 
@@ -197,11 +199,6 @@ These entities show a dedicated boss health bar that is removed on death:
 ## Blocks
 
 Apple, Arctic, Bear Fur, Bone, Bone Brick, Bone Ore, Bone Wall, Glowing Bone, Crystal Ore, Dark Crystal, Hardened Apple, Phoenix, Robot, Twilicorn
-
-| Special Block | RMB Effect |
-|---|---|
-| Crystal Ore | 10s Absorption X |
-| Twilicorn Block | 5s Regeneration V |
 
 ---
 
@@ -259,9 +256,9 @@ Every entity uses its **registry name** (the mod's internal English ID).
 | Phoenix | `mythicalcreatures:phoenix` | + `fly_speed` |
 | Cockatrice | `mythicalcreatures:cockatrice` | same |
 | Garble | `mythicalcreatures:garble` | + `fly_speed` |
-| Kingbowser 9000 | `mythicalcreatures:kingbowser_9000` | same |
+| King Bowser 9000 | `mythicalcreatures:kingbowser_9000` | same |
 | Parasprite | `mythicalcreatures:parasprite` | same |
-| Windigo | `mythicalcreatures:windigo` | + `fly_speed` |
+| Windigo | `mythicalcreatures:windigo` | `max_health`, `move_speed`, `attack_damage` |
 | Manticore | `mythicalcreatures:manticore` | + `fly_speed` |
 | Spikezilla | `mythicalcreatures:spikezilla` | + `fly_speed` |
 | Twilight Magic | `mythicalcreatures:twilight_magic` | + `fly_speed` |
