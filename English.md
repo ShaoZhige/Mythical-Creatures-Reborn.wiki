@@ -79,6 +79,7 @@
 | Balloons | — | Hearts | — |
 | Butterflies | — | Happy Villager | — |
 | Cupcake | — | Happy Villager | — |
+| Precious Gem | 4 | Enchant + white glow | Bleeding + Repair for 3s |
 
 ---
 
@@ -127,8 +128,8 @@ Grants permanent buff while in inventory or Curios slot. Multiple marks render o
 | Applejack | Apple | ❌ | Applejack Cutie Mark |
 | Pinkie Pie | Balloons | ❌ | Pinkie Pie Cutie Mark |
 | Fluttershy | Butterflies | ✔ | Fluttershy Cutie Mark |
-| Rarity | Cupcake | ❌ | Rarity Cutie Mark |
-| Holy Light Radiance | **Random from the 6 above** | ❌ | Holy Light Cutie Mark |
+| Rarity | Precious Gem | ❌ | Rarity Cutie Mark |
+| Holy Light Radiance | **Random from the 7 above** | ❌ | Holy Light Cutie Mark |
 
 > All ponies tame with their respective cutie mark.
 
@@ -192,7 +193,7 @@ These entities show a dedicated boss health bar that is removed on death:
 | Name | Type | Effect |
 |---|---|---|
 | Bleeding | 🔴 Harmful | DOT, doubled when moving |
-| Repair | 🟢 Beneficial | All items +1 durability / 3s |
+| Repair | 🟢 Beneficial | All items +1 durability / 3s (also repairs mob armor) |
 
 ---
 
@@ -200,13 +201,21 @@ These entities show a dedicated boss health bar that is removed on death:
 
 Apple, Arctic, Bear Fur, Bone, Bone Brick, Bone Ore, Bone Wall, Glowing Bone, Crystal Ore, Dark Crystal, Hardened Apple, Phoenix, Robot, Twilicorn
 
+### Crystal Ore
+
+| Property | Value |
+|---|---|
+| Mining level | Diamond pickaxe or better |
+| Drops | 3–4 Crystal Gems |
+| Generation | Overworld caves (Y -64 ~ -16, deeper & rarer than diamond) |
+
 ---
 
 ## Misc
 
 | Item | Use |
 |---|---|
-| Precious Gem | Anvil repair 25% durability, costs 1 XP level |
+| Precious Gem | RMB to throw (Bleeding + Repair 3s); anvil repair 25% durability, costs 1 XP level |
 | Various Gems | Crafting material |
 
 ---
@@ -242,6 +251,23 @@ Each line inside `[ ]` has three things separated by commas:
 | 1st `"xxx"` | **Who** to change | `"mythicalcreatures:bear"` (the bear) |
 | 2nd `"xxx"` | **What** attribute | `"max_health"` (max HP) |
 | 3rd `number` | **New value** | `80.0` (80 HP) |
+
+**Write comments with `#` (they are skipped)**
+
+Any full line starting with `#` is **automatically skipped** by the config system and never read. You can use `#` to group your entries and keep the file readable:
+
+```toml
+overrides = [
+    # ===== Entity attributes =====
+    ["mythicalcreatures:ursa_major", "max_health", 300.0],
+    ["mythicalcreatures:bear", "max_health", 120.0],
+
+    # ===== Global params =====
+    ["global_params", "follow_range", 32],
+]
+```
+
+Anything after `#` is ignored — removing a comment line changes nothing.
 
 ### Step 3: What You Can Change
 
