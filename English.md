@@ -229,10 +229,12 @@ Apple, Arctic, Bear Fur, Bone, Bone Brick, Bone Ore, Bone Wall, Glowing Bone, Cr
 Launch the game once, then find it here:
 
 ```
-.minecraft/config/mythicalcreatures/common.toml
+.minecraft/config/mythical_creatures_reborn/common.toml
 ```
 
 > Open it with Notepad (or any text editor). Not Word.
+
+> ⚠️ **Players upgrading to 0.6-beta**: The mod ID changed from `mythicalcreatures` to `mythical_creatures_reborn`. The old config files `config/mythicalcreatures-common.toml` / `config/mythicalcreatures-client.toml` are **no longer read**. On first launch the mod generates fresh `config/mythical_creatures_reborn-*.toml` (empty by default). If you had custom overrides, copy them into the new file and change every `mythicalcreatures:` prefix to `mythical_creatures_reborn:`, otherwise old entries silently do nothing.
 
 ### Step 2: How It Works
 
@@ -248,7 +250,7 @@ Each line inside `[ ]` has three things separated by commas:
 
 | Position | Meaning | Example |
 |---|---|---|
-| 1st `"xxx"` | **Who** to change | `"mythicalcreatures:bear"` (the bear) |
+| 1st `"xxx"` | **Who** to change | `"mythical_creatures_reborn:bear"` (the bear) |
 | 2nd `"xxx"` | **What** attribute | `"max_health"` (max HP) |
 | 3rd `number` | **New value** | `80.0` (80 HP) |
 
@@ -259,8 +261,8 @@ Any full line starting with `#` is **automatically skipped** by the config syste
 ```toml
 overrides = [
     # ===== Entity attributes =====
-    ["mythicalcreatures:ursa_major", "max_health", 300.0],
-    ["mythicalcreatures:bear", "max_health", 120.0],
+    ["mythical_creatures_reborn:ursa_major", "max_health", 300.0],
+    ["mythical_creatures_reborn:bear", "max_health", 120.0],
 
     # ===== Global params =====
     ["global_params", "follow_range", 32],
@@ -277,37 +279,37 @@ Every entity uses its **registry name** (the mod's internal English ID).
 
 | Entity | Registry Name | Attributes |
 |---|---|---|
-| Ursa Major | `mythicalcreatures:ursa_major` | `max_health`, `attack_damage`, `move_speed` |
-| Bear | `mythicalcreatures:bear` | same |
-| Phoenix | `mythicalcreatures:phoenix` | + `fly_speed` |
-| Cockatrice | `mythicalcreatures:cockatrice` | same |
-| Garble | `mythicalcreatures:garble` | + `fly_speed` |
-| King Bowser 9000 | `mythicalcreatures:kingbowser_9000` | same |
-| Parasprite | `mythicalcreatures:parasprite` | same |
-| Windigo | `mythicalcreatures:windigo` | `max_health`, `move_speed`, `attack_damage` |
-| Manticore | `mythicalcreatures:manticore` | + `fly_speed` |
-| Spikezilla | `mythicalcreatures:spikezilla` | + `fly_speed` |
-| Twilight Magic | `mythicalcreatures:twilight_magic` | + `fly_speed` |
-| Twilight Sparkle | `mythicalcreatures:twilight_sparkle` | + `fly_speed` |
-| Rainbow Dash | `mythicalcreatures:rainbow_dash` | + `fly_speed` |
-| Applejack | `mythicalcreatures:applejack` | `max_health`, `move_speed`, `attack_damage` |
-| Pinkie Pie | `mythicalcreatures:pinkie_pie` | `max_health`, `move_speed`, `attack_damage` |
-| Fluttershy | `mythicalcreatures:fluttershy` | + `fly_speed` |
-| Rarity | `mythicalcreatures:rarity` | `max_health`, `move_speed`, `attack_damage` |
-| Holy Light Radiance | `mythicalcreatures:holy_light_radiance` | same as Rarity |
+| Ursa Major | `mythical_creatures_reborn:ursa_major` | `max_health`, `attack_damage`, `move_speed` |
+| Bear | `mythical_creatures_reborn:bear` | same |
+| Phoenix | `mythical_creatures_reborn:phoenix` | + `fly_speed` |
+| Cockatrice | `mythical_creatures_reborn:cockatrice` | same |
+| Garble | `mythical_creatures_reborn:garble` | + `fly_speed` |
+| King Bowser 9000 | `mythical_creatures_reborn:kingbowser_9000` | same |
+| Parasprite | `mythical_creatures_reborn:parasprite` | same |
+| Windigo | `mythical_creatures_reborn:windigo` | `max_health`, `move_speed`, `attack_damage` |
+| Manticore | `mythical_creatures_reborn:manticore` | + `fly_speed` |
+| Spikezilla | `mythical_creatures_reborn:spikezilla` | + `fly_speed` |
+| Twilight Magic | `mythical_creatures_reborn:twilight_magic` | + `fly_speed` |
+| Twilight Sparkle | `mythical_creatures_reborn:twilight_sparkle` | + `fly_speed` |
+| Rainbow Dash | `mythical_creatures_reborn:rainbow_dash` | + `fly_speed` |
+| Applejack | `mythical_creatures_reborn:applejack` | `max_health`, `move_speed`, `attack_damage` |
+| Pinkie Pie | `mythical_creatures_reborn:pinkie_pie` | `max_health`, `move_speed`, `attack_damage` |
+| Fluttershy | `mythical_creatures_reborn:fluttershy` | + `fly_speed` |
+| Rarity | `mythical_creatures_reborn:rarity` | `max_health`, `move_speed`, `attack_damage` |
+| Holy Light Radiance | `mythical_creatures_reborn:holy_light_radiance` | same as Rarity |
 
 **Examples:**
 
 Give the bear 500 HP:
 
 ```toml
-["mythicalcreatures:bear", "max_health", 500.0],
+["mythical_creatures_reborn:bear", "max_health", 500.0],
 ```
 
 Make Fluttershy fly faster:
 
 ```toml
-["mythicalcreatures:fluttershy", "fly_speed", 0.5],
+["mythical_creatures_reborn:fluttershy", "fly_speed", 0.5],
 ```
 
 #### 🐴 Ride Tuning
@@ -332,21 +334,21 @@ Tamed ponies you can ride (empty-hand RMB) can also have their ride feel tuned. 
 | `horizontal_factor` | Horizontal thrust | 1.0 (T/R), 0.6 (Fluttershy) |
 | `inertia_decay` | Inertia decay (lower = floatier) | 0.9 (T/R), 0.92 (Fluttershy) |
 
-> Ground mount IDs: `mythicalcreatures:applejack` / `holy_light_radiance` / `pinkie_pie` / `rarity`
-> Flying mount IDs: `mythicalcreatures:twilight_sparkle` / `rainbow_dash` / `fluttershy`
+> Ground mount IDs: `mythical_creatures_reborn:applejack` / `holy_light_radiance` / `pinkie_pie` / `rarity`
+> Flying mount IDs: `mythical_creatures_reborn:twilight_sparkle` / `rainbow_dash` / `fluttershy`
 
 **Example** — make Rarity ride faster and jump higher:
 
 ```toml
-["mythicalcreatures:rarity", "ridden_speed_factor", 1.5],
-["mythicalcreatures:rarity", "jump_height", 0.9],
+["mythical_creatures_reborn:rarity", "ridden_speed_factor", 1.5],
+["mythical_creatures_reborn:rarity", "jump_height", 0.9],
 ```
 
 Make Fluttershy's flight steadier:
 
 ```toml
-["mythicalcreatures:fluttershy", "horizontal_factor", 0.8],
-["mythicalcreatures:fluttershy", "inertia_decay", 0.95],
+["mythical_creatures_reborn:fluttershy", "horizontal_factor", 0.8],
+["mythical_creatures_reborn:fluttershy", "inertia_decay", 0.95],
 ```
 
 #### 🦋 Autonomous Flight (Twilight / Rainbow)
@@ -364,9 +366,9 @@ When NOT ridden, Twilight Sparkle and Rainbow Dash will **take off on their own*
 **Example** — keep Twilight almost always in the air:
 
 ```toml
-["mythicalcreatures:twilight_sparkle", "flight_chance", 20],
-["mythicalcreatures:twilight_sparkle", "fly_cooldown_min", 40],
-["mythicalcreatures:twilight_sparkle", "fly_cooldown_max", 80],
+["mythical_creatures_reborn:twilight_sparkle", "flight_chance", 20],
+["mythical_creatures_reborn:twilight_sparkle", "fly_cooldown_min", 40],
+["mythical_creatures_reborn:twilight_sparkle", "fly_cooldown_max", 80],
 ```
 
 #### ⚔️ Equipment Attributes
@@ -385,13 +387,13 @@ Use the item's registry name directly (no prefix).
 Make Twilight Sword deal 100 damage:
 
 ```toml
-["mythicalcreatures:twilight_sword", "attack_damage", 100.0],
+["mythical_creatures_reborn:twilight_sword", "attack_damage", 100.0],
 ```
 
 Make Rainbow Dash chestplate tankier:
 
 ```toml
-["mythicalcreatures:rainbow_dash_chestplate", "armor", 10.0],
+["mythical_creatures_reborn:rainbow_dash_chestplate", "armor", 10.0],
 ```
 
 > Equipment registry names match their English item ID. Helmet = `xxx_helmet`, Chestplate = `xxx_chestplate`, Leggings = `xxx_leggings`, Boots = `xxx_boots`.
@@ -401,7 +403,7 @@ Make Rainbow Dash chestplate tankier:
 Use the item's registry name directly (no prefix).
 
 ```toml
-["mythicalcreatures:twilight_sword", "max_damage", 9999],
+["mythical_creatures_reborn:twilight_sword", "max_damage", 9999],
 ```
 
 > `max_damage` = max durability; only positive values apply (e.g. 9999 = 9999 uses). A value ≤ 0 (incl. `-1`) means **no override** — the item keeps its default durability. Unbreakable is not supported via this config.
@@ -443,11 +445,11 @@ Copy-paste this into your `common.toml`, replacing the `overrides` section:
 ```toml
 overrides = [
     # ===== Entities =====
-    ["mythicalcreatures:ursa_major", "max_health", 300.0],
-    ["mythicalcreatures:bear", "max_health", 120.0],
+    ["mythical_creatures_reborn:ursa_major", "max_health", 300.0],
+    ["mythical_creatures_reborn:bear", "max_health", 120.0],
 
     # ===== Equipment =====
-    ["mythicalcreatures:twilight_sword", "attack_damage", 15.0],
+    ["mythical_creatures_reborn:twilight_sword", "attack_damage", 15.0],
 
     # ===== Global (all 9 can go here) =====
     ["global_params", "cutie_mark_slots", 2],
