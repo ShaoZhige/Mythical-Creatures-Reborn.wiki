@@ -222,6 +222,29 @@ Apple, Arctic, Bear Fur, Bone, Bone Brick, Bone Ore, Bone Wall, Glowing Bone, Cr
 
 ## Config System
 
+### 🎮 In-Game Config Editor (0.7-beta+)
+
+> Starting from 0.7-beta, you **don't have to edit files by hand** — the mod has a built-in visual config editor.
+
+**How to open it (pick one):**
+
+| Method | Action |
+|---|---|
+| Command | Type `/mythical_creatures_reborn config_edit` |
+| Keybind | Press **Ctrl+H** (rebindable in Options → Controls to a single key or another combo) |
+| Config button | Main menu / pause menu → Mods → find this mod → click "Config" (Configured / Catalogue etc. will route to this screen automatically) |
+
+It opens the **main config screen** with two entries:
+
+- **Server Config** → the visual editor. The left panel lists the objects you want to edit; click "New" to pick one by category (Entity / Item / Global), then click it to edit only the properties it actually supports. Click "Save" to write back to `common.toml`, **applied after world reload**.
+- **Client Config** → a slider screen to tweak the cutie-mark render offsets (left/right leg) in real time; released changes are saved instantly and apply immediately.
+
+> The visual editor edits exactly the same `overrides` list described in the manual section below — it just replaces hand-editing the TOML with a GUI.
+
+---
+
+### Manual Editing (if you prefer not to use the GUI)
+
 > Never touched a config file before? No problem. This is easier than setting up a phone.
 
 ### Step 1: Find the File
@@ -242,17 +265,24 @@ The config looks like this:
 
 ```toml
 overrides = [
-    ["who to change", "what to change", new_value],
+    ["who to change", "what to change", new_value, "comment (optional)"],
 ]
 ```
 
-Each line inside `[ ]` has three things separated by commas:
+Each line inside `[ ]` has up to four things separated by commas:
 
 | Position | Meaning | Example |
 |---|---|---|
 | 1st `"xxx"` | **Who** to change | `"mythical_creatures_reborn:bear"` (the bear) |
 | 2nd `"xxx"` | **What** attribute | `"max_health"` (max HP) |
 | 3rd `number` | **New value** | `80.0` (80 HP) |
+| 4th `"xxx"` (optional) | **A note** for this entry | `"for boss fights"` |
+
+> The fourth item is an **optional comment**: if you write one, it shows up below that entry in the visual editor so you remember what it's for. Omit it if you don't need it — it changes nothing.
+
+```toml
+["mythical_creatures_reborn:bear", "max_health", 80.0, "for boss fights"],
+```
 
 **Write comments with `#` (they are skipped)**
 
@@ -472,3 +502,18 @@ Save the file. Client-side config takes effect immediately.
 - Numbers should NOT have quotes: `80.0` not `"80.0"`
 - If nothing happens in-game, double-check the registry name spelling
 - The last line may or may not have a trailing comma — but every line before it **must**
+
+### 🎨 Client Config (Cutie-Mark Render Offsets)
+
+You can also adjust where and how big the cutie-mark accessory renders, **applied instantly, no restart needed**. Use the sliders in "In-Game Config Editor → Client Config", or edit the file by hand:
+
+```
+.minecraft/config/mythical_creatures_reborn/client.toml
+```
+
+| Group | Key | Meaning | Range | Default |
+|---|---|---|---|---|
+| `left_leg` | `scale` | Scale | 0.001 ~ 1.0 | 0.025 |
+| `left_leg` | `x` / `y` / `z` | Forward / up / sideways offset | -2.0 ~ 2.0 | 0.13 / 0.15 / 0.005 |
+| `right_leg` | `scale` | Scale | 0.001 ~ 1.0 | 0.025 |
+| `right_leg` | `x` / `y` / `z` | Forward / up / sideways offset | -2.0 ~ 2.0 | 0.13 / 0.15 / 0.005 |
