@@ -142,16 +142,11 @@ These entities show a dedicated boss health bar that is removed on death:
 | Ursa Major | ❌ |
 | King Bowser 9000 | ❌ |
 | Chief Thunderhooves | ❌ |
-| Phoenix | ✔ |
-| Windigo | ❌ |
+| Windigo | ✔ |
 | Manticore | ✔ |
 | Spikezilla | ✔ |
 | Garble | ✔ |
 | Hydra | ❌ |
-| Cragadile | ❌ |
-| Iron Will | ❌ |
-| Arctic Scorpion | ❌ |
-| Prince Rutherford | ❌ |
 
 ### Hostile Mobs
 
@@ -160,6 +155,7 @@ These entities show a dedicated boss health bar that is removed on death:
 | Bear |
 | Cockatrice |
 | Parasprite |
+| Phoenix (can fly) |
 | Black Widow Spider |
 | Leviathan |
 | Centipede |
@@ -168,6 +164,10 @@ These entities show a dedicated boss health bar that is removed on death:
 | Rainbow Centipede |
 | Timber Wolf |
 | Crabzilla |
+| Cragadile |
+| Iron Will |
+| Arctic Scorpion |
+| Prince Rutherford |
 | Rhinoceros |
 | Skull Of Doom |
 | Robot Sombra |
@@ -306,6 +306,11 @@ Anything after `#` is ignored — removing a comment line changes nothing.
 ####  Entity Attributes
 
 Every entity uses its **registry name** (the mod's internal English ID).
+
+> Core entity attributes are four: `max_health`, `move_speed`, `attack_damage`, `armor` (armor value, default 0). Flying entities additionally support `fly_speed`. The table below lists attributes per category; **`armor` works on every entity** — just add an override to give any mob armor. Example, King Bowser 9000 ships with armor 15:
+> ```toml
+> ["mythical_creatures_reborn:kingbowser_9000", "armor", 15.0],
+> ```
 
 | Entity | Registry Name | Attributes |
 |---|---|---|
