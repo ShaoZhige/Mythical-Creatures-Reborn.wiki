@@ -15,14 +15,16 @@
 
 | Weapon | RMB | Sneak+RMB | Cooldown |
 |---|---|---|---|
-| **Twilight Sword** | Summons Twilight Magic | Reduce target HP by 1/6 | 2s |
+| **Twilight Sword** | Summons Twilight Magic | Reduce target HP by 1/6 | 2s (`sword_cooldown`, default 40 ticks) |
 | **Rainbow Dash Sword** | Throws Rainbow Cloud | Continuous rainbow beam | — |
-| **Bowser Sword** | Launches Meteor Fireball | — | 3s |
-| **Alicorn Sword** | 3D model | — | — |
-| **Twilicane** | 3D model | — | — |
-| **Ursa Claws** | 3D model | — | — |
+| **Bowser Sword** | Launches Meteor Fireball | — | No cooldown, costs 1 durability |
+| **Twilicane** | RMB summons a random creature | — | — |
+| **Ursa Claws** | Swing: 100 base damage + 4-block AOE | Dual-wield: offhand adds a full extra slash | — |
 | **Mane Six** | Instant-kill any mob (creative, unconsumed) | — | — |
-| **Bear Claw Sword** | Applies Bleeding Lv.I on hit | — | — |
+| **Bear Claw Sword** | Applies 5s Bleeding on hit | — | — |
+| **Explosive Sword** | RMB block → lava source (same mechanic as Bowser Rod) | — | 1s |
+
+> **Twilight Sword**'s summon and HP-cut both cost durability: summon costs 10, the cut costs 1/5 of max durability.
 
 ### Basic Weapons
 
@@ -33,15 +35,23 @@
 | Applejack Sword | 6 | 1.6 | 2800 |
 | Dagger | 4 | 3.0 | 80 |
 | Dirt Sword | 4 | 1.6 | 39 |
+| Crag Hammer | 5 | — | 1300 |
+| Alicorn Sword | 10 | — | 4000 |
+| Fluttershy Sword | 3.5 | — | 750 |
+| Pinkie Pie Sword | 3 | — | 700 |
+| Rarity Sword | 4 | — | 850 |
+| Holy Light Radiance Sword | 4.5 | — | 900 |
+
+> The "DMG" column is the weapon's base attack damage (the in-game tooltip also adds the player's 1-point bare-hand base). A `—` in Speed means the standard sword attack-speed modifier (-2.4).
 
 ---
 
 ## Bows
 
-| Bow | DMG | Ammo |
-|---|---|---|
-| Twilight Bow | 15 | Twilight Star |
-| Phoenix Feather Bow | 10 | Blaze Powder |
+| Bow | DMG | Ammo | Durability |
+|---|---|---|---|
+| Twilight Bow | 15 | Twilight Star (draws twice as fast, does not consume ammo on release) | 12500 |
+| Phoenix Feather Bow | 10 | Blaze Powder (1 per shot, waived by Infinity) | 6500 |
 
 ---
 
@@ -55,15 +65,23 @@
 | Twilight | Twilight Star | Netherite+ | 2000 |
 | Apple | Apple + Stick | Stone | 100 |
 | Bear Claw | Bear Claw + Stick | Iron | 200 |
-| Applejack | Hardened Apple + Stick | Diamond | 2800 |
+| Applejack | Hardened Apple + Stick | Netherite+ | 2800 |
+| Rainbow Dash | Rainbow Dash Cutie Mark | Netherite+ | 800 |
+| Fluttershy | Fluttershy Cutie Mark | Diamond | 750 |
+| Pinkie Pie | Pinkie Pie Cutie Mark | Diamond | 700 |
+| Rarity | Rarity Cutie Mark | Diamond | 850 |
+| Holy Light Radiance | Holy Light Radiance Cutie Mark | Diamond | 900 |
 
 ### Special Tools
 
 | Tool | Effect |
 |---|---|
 | Digger | **3×3×3 area mining**, diamond tier |
-| Bowser Rod | RMB block → lava source |
-| Bowser's Eye | RMB summons lightning, 5s cooldown |
+| Bowser Rod | RMB block → lava source (interactive blocks need the ability key; 1s cooldown, costs 1 durability) |
+| Bowser's Eye | RMB summons lightning (no cooldown, no consumption) |
+| Bone Wand | Crafting material |
+
+> Explosive Sword (`explosive_sword`) shares the same RMB-block → lava mechanic as Bowser Rod, also with a 1s cooldown and 1 durability cost.
 
 ---
 
@@ -71,15 +89,18 @@
 
 | Item | DMG | Particles | Effect |
 |---|---|---|---|
-| Meteor Fireball | 13 | Smoke + flame trail | TNT blast + 5s fire |
-| Phoenix Feather | 3 | Flame trail | 5s fire on hit |
+| Meteor Fireball | 13 | Smoke + flame trail | TNT-level blast (power 5.0) + 5s fire |
+| Phoenix Feather | 6 | Flame trail | 5s fire on hit |
 | Twilight Star | Lightning | Purple portal + **enchant glyph trail** | Summons lightning |
-| Rainbow Cloud | Minimal | Cloud particles | 3.0 blast |
-| Apple | — | Hearts | Heals pony for 8 HP |
-| Balloons | — | Hearts | — |
-| Butterflies | — | Happy Villager | — |
-| Cupcake | — | Happy Villager | — |
+| Rainbow Cloud | 7 + 3.0 blast | Cloud particles | 3.0 blast |
+| Apple | 9 | Hearts | Heals the 6 ponies / Holy Light Radiance for 8 HP instead (no damage to them) |
+| Balloons | 5 | Hearts | — |
+| Butterflies | 6 | Happy Villager | — |
+| Cupcake | 8 | Happy Villager | — |
 | Precious Gem | 4 | Enchant + white glow | Bleeding + Repair for 3s |
+| Unstable Item | 15 | Snow particles | Randomly spreads powder snow / snow layer / ice on hit (consumable) |
+| Rainbow Dash Slash | 10 | Rainbow trail | — |
+| Rainbow Beam | 8 | Rainbow | Continuous beam damage |
 
 ---
 
@@ -96,6 +117,10 @@
 | Applejack | Hardened Apple | 24 | 2250 | Strength II + Regeneration II |
 | Fluttershy | Fluttershy Cutie Mark | 18 | 330 | Regeneration I + Absorption I |
 | Pinkie Pie | Pinkie Pie Cutie Mark | 17 | 300 | Speed III + Haste II |
+| Rarity | Rarity Cutie Mark | 20 | 360 | — |
+| Holy Light Radiance | Holy Light Radiance Cutie Mark | 22 | 380 | — |
+
+> "Durability (helmet)" is the helmet piece's max durability; chestplate / leggings / boots have higher durability and defense — check the in-game tooltip for the full breakdown.
 
 ---
 
@@ -111,7 +136,7 @@ Grants permanent buff while in inventory or Curios slot. Multiple marks render o
 | Rarity | Repair | "This is... THE! WORST! POSSIBLE! THING!" |
 | Rainbow Dash | Speed II | "Needs to be about 20% cooler" |
 | Twilight | Water Breathing I + Night Vision I | "Friendship is magic!" |
-| Holy Light Radiance | Glowing I | — |
+| Holy Light Radiance | Glowing I | "United we shine!" |
 
 > With Curios: dedicated slot (count adjustable in config).
 
@@ -129,9 +154,9 @@ Grants permanent buff while in inventory or Curios slot. Multiple marks render o
 | Pinkie Pie | Balloons | ❌ | Pinkie Pie Cutie Mark |
 | Fluttershy | Butterflies | ✔ | Fluttershy Cutie Mark |
 | Rarity | Precious Gem | ❌ | Rarity Cutie Mark |
-| Holy Light Radiance | **Random from the 7 above** | ❌ | Holy Light Cutie Mark |
+| Holy Light Radiance | **Random from the 7 above** | ❌ | Holy Light Radiance Cutie Mark |
 
-> All ponies tame with their respective cutie mark.
+> All ponies tame with their respective cutie mark. Except Rarity, Pinkie Pie, Applejack and Holy Light Radiance, every pony can fly on its own.
 
 ### Bosses (with Boss Health Bar)
 
@@ -144,9 +169,11 @@ These entities show a dedicated boss health bar that is removed on death:
 | Chief Thunderhooves | ❌ |
 | Windigo | ✔ |
 | Manticore | ✔ |
-| Spikezilla | ✔ |
+| Spikezilla | ❌ |
 | Garble | ✔ |
 | Hydra | ❌ |
+
+> All 8 bosses have a boss health bar (visible within 200 blocks), removed on death.
 
 ### Hostile Mobs
 
@@ -163,27 +190,31 @@ These entities show a dedicated boss health bar that is removed on death:
 | Buffalo |
 | Rainbow Centipede |
 | Timber Wolf |
-| Crabzilla |
+| Crabzilla (riverbank) |
 | Cragadile |
 | Iron Will |
 | Arctic Scorpion |
 | Prince Rutherford |
 | Rhinoceros |
-| Skull Of Doom |
+| Skull Of Doom (can fly) |
 | Robot Sombra |
+
+> Hostile mobs are removed automatically in Peaceful difficulty; tamed individuals are kept.
 
 ### Neutral Mobs
 
 | Name |
 |---|
-| Tough Guy |
-| Mavis |
+| Tough Guy (spawns near villages) |
+| Mavis (spawns near villages) |
+
+> Neutral ponies (the Mane 6 + Holy Light Radiance) won't attack players unprovoked, but they do actively attack this mod's hostiles and vanilla hostiles (zombies, skeletons, etc.).
 
 ### Summons
 
 | Name | Source | Effect |
 |---|---|---|
-| Twilight Magic | Twilight Sword RMB | Tracks enemies, 30s duration |
+| Twilight Magic | Twilight Sword RMB | Tracks enemies for a limited duration |
 | Rainbow Beam | Rainbow Dash Sword Sneak+RMB | Continuous beam damage |
 
 ---
@@ -193,21 +224,21 @@ These entities show a dedicated boss health bar that is removed on death:
 | Name | Type | Effect |
 |---|---|---|
 | Bleeding | 🔴 Harmful | DOT, doubled when moving |
-| Repair | 🟢 Beneficial | All items +1 durability / 3s (also repairs mob armor) |
+| Repair | 🟢 Beneficial | +1 durability / 3s (players: also all 36 inventory slots; mobs: armor + hands) |
 
 ---
 
 ## Blocks
 
-Apple, Arctic, Bear Fur, Bone, Bone Brick, Bone Ore, Bone Wall, Glowing Bone, Crystal Ore, Dark Crystal, Hardened Apple, Phoenix, Robot, Twilicorn
+Apple Block, Arctic Block, Aurora Block, Bear Fur Block, Bone Block, Bone Brick Block, Bone Ore, Bone Wall, Glowing Bone Block, Crystal Ore, Dark Crystal Block, Hardened Apple Block, Phoenix Block, Robot Block, Twilicorn Block
 
 ### Crystal Ore
 
 | Property | Value |
 |---|---|
-| Mining level | Diamond pickaxe or better |
+| Mining level | Diamond pickaxe / netherite pickaxe |
 | Drops | 3–4 Crystal Gems |
-| Generation | Overworld caves (Y -64 ~ -16, deeper & rarer than diamond) |
+| Generation | Overworld, any biome (8 attempts per chunk, vein size 4, Y 0–48 measured from world bottom; air-exposed ore has a 50% discard chance) |
 
 ---
 
@@ -317,14 +348,14 @@ Every entity uses its **registry name** (the mod's internal English ID).
 | Ursa Major | `mythical_creatures_reborn:ursa_major` | `max_health`, `attack_damage`, `move_speed` |
 | Bear | `mythical_creatures_reborn:bear` | same |
 | Phoenix | `mythical_creatures_reborn:phoenix` | + `fly_speed` |
-| Cockatrice | `mythical_creatures_reborn:cockatrice` | same |
+| Cockatrice | `mythical_creatures_reborn:cockatrice` | `max_health`, `attack_damage`, `move_speed` |
 | Garble | `mythical_creatures_reborn:garble` | + `fly_speed` |
-| King Bowser 9000 | `mythical_creatures_reborn:kingbowser_9000` | same |
-| Parasprite | `mythical_creatures_reborn:parasprite` | same |
-| Windigo | `mythical_creatures_reborn:windigo` | `max_health`, `move_speed`, `attack_damage` |
+| King Bowser 9000 | `mythical_creatures_reborn:kingbowser_9000` | `max_health`, `attack_damage`, `move_speed` |
+| Parasprite | `mythical_creatures_reborn:parasprite` | `max_health`, `attack_damage`, `move_speed` |
+| Windigo | `mythical_creatures_reborn:windigo` | + `fly_speed` |
 | Manticore | `mythical_creatures_reborn:manticore` | + `fly_speed` |
-| Spikezilla | `mythical_creatures_reborn:spikezilla` | + `fly_speed` |
-| Twilight Magic | `mythical_creatures_reborn:twilight_magic` | + `fly_speed` |
+| Spikezilla | `mythical_creatures_reborn:spikezilla` | `max_health`, `attack_damage`, `move_speed` |
+| Twilight Magic | `mythical_creatures_reborn:twilight_magic` | `max_health`, `attack_damage`, `move_speed` |
 | Twilight Sparkle | `mythical_creatures_reborn:twilight_sparkle` | + `fly_speed` |
 | Rainbow Dash | `mythical_creatures_reborn:rainbow_dash` | + `fly_speed` |
 | Applejack | `mythical_creatures_reborn:applejack` | `max_health`, `move_speed`, `attack_damage` |
@@ -332,6 +363,8 @@ Every entity uses its **registry name** (the mod's internal English ID).
 | Fluttershy | `mythical_creatures_reborn:fluttershy` | + `fly_speed` |
 | Rarity | `mythical_creatures_reborn:rarity` | `max_health`, `move_speed`, `attack_damage` |
 | Holy Light Radiance | `mythical_creatures_reborn:holy_light_radiance` | same as Rarity |
+
+> `fly_speed` works only on entities that actually fly (marked above per each entity's `canFly()`). Writing `fly_speed` for a non-flying entity has no effect.
 
 **Examples:**
 
@@ -386,17 +419,19 @@ Make Fluttershy's flight steadier:
 ["mythical_creatures_reborn:fluttershy", "inertia_decay", 0.95],
 ```
 
-#### 🦋 Autonomous Flight (Twilight / Rainbow)
+#### 🦋 Autonomous Flight (Twilight / Rainbow / Fluttershy)
 
-When NOT ridden, Twilight Sparkle and Rainbow Dash will **take off on their own** (Fluttershy and the ground ponies won't). This self-flight rhythm is also tunable:
+When NOT ridden, flying ponies (Twilight Sparkle, Rainbow Dash, Fluttershy) will **take off on their own** (the ground ponies like Applejack won't). This self-flight rhythm is also tunable:
 
 | Attribute | Meaning | Twilight default | Rainbow default |
 |---|---|---|---|
-| `flight_chance` | Take-off probability per check (smaller = flies more often) | 200 | 200 |
+| `flight_chance` | Take-off probability denominator per check (smaller = flies more often) | 200 | 200 |
 | `fly_cooldown_min` | Min gap between flights (ticks) | 200 | 100 |
 | `fly_cooldown_max` | Max gap between flights (ticks) | 400 | 300 |
 | `fly_duration_min` | Min single-flight duration (ticks) | 100 | 150 |
 | `fly_duration_max` | Max single-flight duration (ticks) | 150 | 250 |
+
+> Fluttershy does fly autonomously but does **not override** these five parameters, so she uses the base-class defaults (`flight_chance` 1000, cooldowns 200–400 ticks, durations 60–100 ticks).
 
 **Example** — keep Twilight almost always in the air:
 
@@ -456,7 +491,7 @@ Use `"global_params"` — no entity name needed. All **9** available parameters:
 | `bleeding_amp` | Bleed extra per level | 0.5 | Bleed II = 1.0 + 0.5 = 1.5/s |
 | `wing_flap_speed` | Wing flap animation speed | 0.4 | `1.0` = hyper flapping |
 | `wing_decay_speed` | Wing fold speed after landing | 0.15 | `0.5` = instant fold |
-| `follow_range` | Tamed pony follow distance (blocks) | 16 | `32` follows you across the map |
+| `follow_range` | Lower bound for pony target-acquire range (blocks). Any `follow_range` below this is raised to it | 32 | `16` shrinks targeting to 16 blocks, `64` follows you across the map |
 | `cutie_mark_slots` | Curios cutie mark slot count | 1 | `3` to wear three marks |
 
 > **What's a tick?** The game's time unit. 20 ticks = 1 second. `sword_cooldown: 40` means 40÷20 = 2 seconds.
