@@ -267,7 +267,7 @@ Apple Block, Arctic Block, Aurora Block, Bear Fur Block, Bone Block, Bone Brick 
 
 It opens the **main config screen** with two entries:
 
-- **Server Config** → the visual editor. The left panel lists the objects you want to edit; click "New" to pick one by category (Entity / Item / Global), then click it to edit only the properties it actually supports. Click "Save" to write back to `common.toml`, **applied after world reload**.
+- **Server Config** → the visual editor. The left panel lists the objects you want to edit; click "New" to pick one by category (Entity / Item / Projectile / Global), then click it to edit only the properties it actually supports. Click "Save" to write back to `common.toml`, **applied after world reload**.
 - **Client Config** → a slider screen to tweak the cutie-mark render offsets (left/right leg) in real time; released changes are saved instantly and apply immediately.
 
 > The visual editor edits exactly the same `overrides` list described in the manual section below — it just replaces hand-editing the TOML with a GUI.
@@ -439,6 +439,104 @@ When NOT ridden, flying ponies (Twilight Sparkle, Rainbow Dash, Fluttershy) will
 ["mythical_creatures_reborn:twilight_sparkle", "flight_chance", 20],
 ["mythical_creatures_reborn:twilight_sparkle", "fly_cooldown_min", 40],
 ["mythical_creatures_reborn:twilight_sparkle", "fly_cooldown_max", 80],
+```
+
+#### 🎯 Mob Ability Tuning (0.10-beta+)
+
+
+**Windigo** (`mythical_creatures_reborn:windigo`)
+
+| Key | Meaning | Default |
+|---|---|---|
+| `shot_count_min` / `shot_count_max` | Min / max projectiles per volley | 15 / 25 |
+| `shot_spread` | Volley spread (radians, bigger = wider) | 0.1 |
+| `charge_damage_mult` | Charge damage multiplier | 1.5 |
+| `charge_speed` | Charge speed | 1.8 |
+| `charge_duration` / `charge_cooldown` | Charge duration / cooldown (ticks) | 18 / 25 |
+| `charge_min_dist` | Min distance to trigger a charge | 4.0 |
+| `trigger_odds` | Charge trigger chance denominator (1/N, smaller = more often) | 12 |
+| `aggro_buildup` / `aggro_decay_interval` | Rage buildup threshold / decay interval (ticks) | 30 / 20 |
+| `destroy_radius` | Block-breaking radius while charging | 2 |
+| `hit_radius` | Charge hit-check radius | 2.5 |
+| `drop_chance` | Charge drop chance | 0.1 |
+| `hover_min_dist` / `hover_max_dist` | Min / max pursuit distance while airborne | 12 / 32 |
+| `hover_offset` | Hovering height offset | 14.0 |
+
+**Adult Moose** (`mythical_creatures_reborn:adult_moose`)
+
+| Key | Meaning | Default |
+|---|---|---|
+| `proximity_range` | Aggro range (Baby Moose `baby_moose` has it too, same default 6) | 6.0 |
+| `charge_damage_mult` | Ram damage multiplier | 2.5 |
+| `charge_speed` | Ram speed | 1.1 |
+| `charge_duration` / `charge_cooldown` | Ram duration / cooldown (ticks) | 40 / 25 |
+| `charge_min_dist` | Min distance to trigger a ram | 1.8 |
+| `trigger_odds` | Ram trigger chance denominator (1/N) | 25 |
+
+**Spikezilla** (`mythical_creatures_reborn:spikezilla`)
+
+| Key | Meaning | Default |
+|---|---|---|
+| `sweep_damage_mult` | Sweep damage multiplier | 1.6 |
+| `sweep_half_angle` | Sweep cone half-angle (degrees) | 60 |
+| `sweep_knockback` / `sweep_knockback_y` | Extra knockback (horizontal / vertical) | 1.4 / 0.4 |
+| `sweep_cooldown` / `sweep_windup` | Sweep cooldown / wind-up (ticks) | 18 / 6 |
+
+**Skull of Doom** (`mythical_creatures_reborn:skull_of_doom`)
+
+| Key | Meaning | Default |
+|---|---|---|
+| `dive_speed` / `climb_speed` | Dive speed / pull-up speed | 0.6 / 0.32 |
+| `dive_trigger_range` | Distance to trigger a dive | 20 |
+| `dive_max_ticks` / `climb_ticks` | Max dive duration / pull-up time (ticks) | 50 / 30 |
+| `dive_cooldown` | Dive cooldown (ticks) | 15 |
+| `dive_hit_inflate` | Hit-check inflation | 1.0 |
+
+**Twilight Sparkle** (`mythical_creatures_reborn:twilight_sparkle`)
+
+| Key | Meaning | Default |
+|---|---|---|
+| `summon_chance` | Chance to summon magic orbs on a ranged attack | 0.35 |
+| `summon_count` | Orbs per summon | 3 |
+| `summon_cooldown` | Summon cooldown (ticks) | 120 |
+| `burst_particles` | Casting particle count | 28 |
+
+**Magic Burst** (`mythical_creatures_reborn:magic_burst`): `life` = effect lifetime (ticks, default 16).
+
+**Example** — make Windigo fire 30–40 projectiles per volley and Skull of Doom dive more often:
+
+```toml
+["mythical_creatures_reborn:windigo", "shot_count_min", 30],
+["mythical_creatures_reborn:windigo", "shot_count_max", 40],
+["mythical_creatures_reborn:skull_of_doom", "dive_cooldown", 5],
+```
+
+#### 💠 Projectile Tuning (0.10-beta+)
+
+Damage and per-projectile parameters of all throwables are editable under the "Projectile" category.
+
+| Projectile | Registry name | Editable keys (defaults) |
+|---|---|---|
+| Apple | `mythical_creatures_reborn:apple_projectile` | `damage`(9) |
+| Balloon | `mythical_creatures_reborn:balloon_projectile` | `damage`(5) |
+| Butterfly | `mythical_creatures_reborn:butterfly_projectile` | `damage`(6) |
+| Cupcake | `mythical_creatures_reborn:cupcake_projectile` | `damage`(8) |
+| Rainbow Cloud | `mythical_creatures_reborn:rainbow_cloud` | `damage`(7) |
+| Twilight Star | `mythical_creatures_reborn:twilight_star` | `damage`(13) |
+| Meteor Fireball | `mythical_creatures_reborn:meteor_fireball` | `damage`(13) |
+| Phoenix Feather | `mythical_creatures_reborn:phoenix_feather` | `damage`(6), `fire_seconds`(ignition seconds 5) |
+| Precious Gem | `mythical_creatures_reborn:precious_gem_projectile` | `impact_damage`(4), `effect_duration`(effect ticks 60) |
+| Rainbow Beam | `mythical_creatures_reborn:rainbow_beam` | `damage`(8), `beam_length`(14), `beam_size`(0.6), `damage_interval`(ticks 4) |
+| Rainbow Dash Slash | `mythical_creatures_reborn:rainbow_dash_slash` | `damage`(10), `range`(18), `area_x`/`area_z`(hitbox 17), `area_y_up`/`area_y_down`(10) |
+| Unstable Item | `mythical_creatures_reborn:unstable_item` | `magic_damage`(15), `frost_trigger_chance`(snow-cover chance 0.3) |
+
+Shared parameters (`projectile_params`, applies to all projectiles): `hit_radius` hit-check radius (default 1.0), `mob_shot_lifetime` lifetime of mob-fired shots (ticks, default 200).
+
+**Example** — double the Meteor Fireball's power and make Unstable Items always cover snow:
+
+```toml
+["mythical_creatures_reborn:meteor_fireball", "damage", 30.0],
+["mythical_creatures_reborn:unstable_item", "frost_trigger_chance", 1.0],
 ```
 
 #### ⚔️ Equipment Attributes
